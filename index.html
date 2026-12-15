@@ -213,6 +213,58 @@ footer{padding-bottom:30px;font-size:13px;color:var(--muted);max-width:760px}foo
   *,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}
   .kbox{height:auto;padding:30px 0}.kbox p{position:static}
 }
+
+/* Waitlist: bottom sheet on phones, floating card on wide screens. One motion each way. */
+.wlsub{margin:10px 0 20px;color:var(--muted);font-size:16px;line-height:1.5}
+.panel .wlsub{color:#B9C0D6}
+.wlf{display:flex;flex-direction:column;gap:10px;text-align:left}
+.wlfield{position:relative}
+.wlf input{width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 16px;outline:0;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none}
+.wlf input::placeholder{color:#9AA1B4}
+.wlf input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.14)}
+.wlf.bad input{border-color:#E5486B;animation:nudge .32s}
+@keyframes nudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.wlf .btn{width:100%;position:relative}
+.wlf .btn .spin{display:none;width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
+.wlf.busy .btn .spin{display:inline-block}.wlf.busy .btn{pointer-events:none;opacity:.9}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wlmsg:empty{display:none}.wlmsg{min-height:1.3em;margin:2px 2px 0;font-size:14px;font-weight:700;color:#E5486B}
+.panel .wlmsg{color:#FF9DAB}.panel .wlf input{border-color:transparent}
+.wlnote{font-size:12px;color:#8A91A5;margin:4px 2px 0}.wlnote a{color:inherit}.panel .wlnote{color:#B9C0D6}.panel .wlnote a{color:#fff}
+.panel .wlok{display:none;font-weight:700;font-size:18px;margin:6px 0 0}
+.panel .wlf.ok{display:none}.panel .wlf.ok+.wlok{display:block;animation:rise .5s var(--ease)}
+
+.wl{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.wl[hidden]{display:none}
+.wlbg{position:absolute;inset:0;background:rgba(27,34,56,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .35s var(--ease)}
+.wlsheet{position:relative;width:100%;max-height:92vh;overflow:auto;background:#fff;border-radius:30px 30px 0 0;padding:14px 22px calc(26px + env(safe-area-inset-bottom));text-align:center;transform:translateY(105%);transition:transform .5s cubic-bezier(.22,1,.36,1);box-shadow:0 -20px 60px -20px rgba(27,34,56,.35);outline:0;overscroll-behavior:contain}
+.wl.open .wlbg{opacity:1}.wl.open .wlsheet{transform:none}
+.wlgrab{display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
+.wlx{position:absolute;top:14px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:var(--paper);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s,background .2s}
+.wlx:hover{background:var(--line)}.wlx:active{transform:scale(.9)}
+.wlbody,.wldone{max-width:400px;margin:0 auto}
+.wlsheet h2{font-size:30px}
+.wlmibo{display:inline-block;margin:6px 0 6px;transform-origin:50% 90%}
+.wl.open .wlmibo{animation:hop .9s .25s var(--ease) backwards}
+@keyframes hop{0%{transform:translateY(18px) scale(.8);opacity:0}55%{transform:translateY(-6px) scale(1.03);opacity:1}100%{transform:none}}
+.wl.open .wlbody>*:not(.wlmibo){animation:rise .55s var(--ease) backwards}
+.wl.open .wlbody h2{animation-delay:.12s}.wl.open .wlbody .wlsub{animation-delay:.17s}.wl.open .wlbody .wlf{animation-delay:.22s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.wldone{display:none;padding:8px 0 4px}.wldone .btn{width:100%;margin-top:4px}
+.wl.done .wlbody{display:none}.wl.done .wldone{display:block}
+.wlstamp{display:inline-block;margin:6px 0 10px}
+.wl.done .wlstamp{animation:thunk .55s cubic-bezier(.3,1.5,.5,1) backwards}
+.wl.done .wlstamp .st::after{animation:shim 1.4s .55s ease-out}
+.wl.done .wldone h2,.wl.done .wldone p,.wl.done .wldone .btn{animation:rise .5s var(--ease) backwards}
+.wl.done .wldone h2{animation-delay:.25s}.wl.done .wldone p{animation-delay:.32s}.wl.done .wldone .btn{animation-delay:.4s}
+html.wlock,html.wlock body{overflow:hidden}
+@media (min-width:700px){
+  .wl{align-items:center;padding:24px}
+  .wlsheet{max-width:460px;border-radius:30px;padding:30px 34px 32px;transform:translateY(24px) scale(.96);opacity:0;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s}
+  .wl.open .wlsheet{transform:none;opacity:1}
+  .wlgrab{display:none}
+}
+@media (prefers-reduced-motion:reduce){.wlsheet,.wlbg{transition:opacity .2s}.wlsheet{transform:none}.wl:not(.open) .wlsheet{opacity:0}.wl *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -422,17 +474,9 @@ footer{padding-bottom:30px;font-size:13px;color:var(--muted);max-width:760px}foo
 <ellipse cx="15" cy="21" rx="2.2" ry="2.2" fill="#1E2433"><animate attributeName="ry" values="2.2;2.2;0.3;2.2;2.2" keyTimes="0;0.47;0.49;0.51;1" dur="5.5s" repeatCount="indefinite"/></ellipse><ellipse cx="25" cy="21" rx="2.2" ry="2.2" fill="#1E2433"><animate attributeName="ry" values="2.2;2.2;0.3;2.2;2.2" keyTimes="0;0.47;0.49;0.51;1" dur="5.5s" repeatCount="indefinite"/></ellipse><circle cx="11.5" cy="25" r="1.6" fill="#F37FA6"/><circle cx="28.5" cy="25" r="1.6" fill="#F37FA6"/>
 <path d="M18 24.5q2 1.8 4 0" fill="none" stroke="#1E2433" stroke-width="1.6" stroke-linecap="round"/>
 <rect x="14" y="32" width="12" height="2.4" rx="1.2" fill="#FFFFFF" opacity="0.7"/></g></svg>
-    <h2>Get Pocket Talkie</h2>
-    <p style="margin:8px 0 20px;color:#B9C0D6">For iPhone. First practice is free.</p>
-    <a id="store" class="btn" href="#get" aria-disabled="true">Coming soon to the App Store</a>
-    <p class="or">or text the link to your phone</p>
-    <form class="sms" id="sms" novalidate>
-      <label for="phone" style="position:absolute;left:-9999px">Mobile number</label>
-      <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-5555" required>
-      <button class="btn">Text me</button>
-    </form>
-    <p id="smsmsg" role="status"></p>
-    <p class="fine">US numbers only. We send one text with the download link and nothing else. Message and data rates may apply. Reply STOP to opt out. By tapping Text me you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+    <h2>Be first in line</h2>
+    <p class="wlsub">Pocket Talkie is almost ready for iPhone. Leave your email and we'll send one note the day it's live.</p>
+    <form class="wlf" novalidate><div class="wlfield"><label for="wle2" style="position:absolute;left:-9999px">Email</label><input id="wle2" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@email.com" required></div><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"><button class="btn" type="submit"><span class="spin" aria-hidden="true"></span>Join the waitlist</button><p class="wlmsg" role="status"></p><p class="wlnote">One email when the app is live. No spam. <a href="privacy.html">Privacy</a></p></form><p class="wlok">You're on the list. We'll email you the day it's live.</p>
   </div></div>
 </section>
 </main>
@@ -458,6 +502,31 @@ footer{padding-bottom:30px;font-size:13px;color:var(--muted);max-width:760px}foo
 <path d="M18 24.5q2 1.8 4 0" fill="none" stroke="#1E2433" stroke-width="1.6" stroke-linecap="round"/>
 <rect x="14" y="32" width="12" height="2.4" rx="1.2" fill="#FFFFFF" opacity="0.7"/></g></svg>Get Pocket Talkie</a>
 
+<div class="wl" id="wl" role="dialog" aria-modal="true" aria-labelledby="wlh" hidden>
+  <div class="wlbg" data-close></div>
+  <div class="wlsheet" tabindex="-1">
+    <span class="wlgrab" aria-hidden="true"></span>
+    <button class="wlx" data-close aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <div class="wlbody">
+      <div class="wlmibo"><svg width="72" height="72" viewBox="0 0 40 40" role="img" aria-label="Mibo the mascot"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -0.9;0 0" dur="4.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
+<rect x="27" y="1" width="3" height="9" rx="1.5" fill="#2B6FE8"/><circle cx="28.5" cy="2.5" r="2.5" fill="#F6C343"><animate attributeName="r" values="2.5;2.5;3.1;2.5;2.5" keyTimes="0;0.6;0.7;0.8;1" dur="7s" repeatCount="indefinite"/></circle>
+<rect x="5" y="8" width="30" height="30" rx="11" fill="#2B6FE8"/><rect x="8" y="11" width="24" height="18" rx="8" fill="#FFFFFF"/>
+<ellipse cx="15" cy="21" rx="2.2" ry="2.2" fill="#1E2433"><animate attributeName="ry" values="2.2;2.2;0.3;2.2;2.2" keyTimes="0;0.47;0.49;0.51;1" dur="5.5s" repeatCount="indefinite"/></ellipse><ellipse cx="25" cy="21" rx="2.2" ry="2.2" fill="#1E2433"><animate attributeName="ry" values="2.2;2.2;0.3;2.2;2.2" keyTimes="0;0.47;0.49;0.51;1" dur="5.5s" repeatCount="indefinite"/></ellipse><circle cx="11.5" cy="25" r="1.6" fill="#F37FA6"/><circle cx="28.5" cy="25" r="1.6" fill="#F37FA6"/>
+<path d="M18 24.5q2 1.8 4 0" fill="none" stroke="#1E2433" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="14" y="32" width="12" height="2.4" rx="1.2" fill="#FFFFFF" opacity="0.7"/></g></svg></div>
+      <h2 id="wlh">Be first in line</h2>
+      <p class="wlsub">Pocket Talkie is almost ready for iPhone. Leave your email and we'll send one note the day it's live.</p>
+      <form class="wlf" novalidate><div class="wlfield"><label for="wle" style="position:absolute;left:-9999px">Email</label><input id="wle" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@email.com" required></div><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"><button class="btn" type="submit"><span class="spin" aria-hidden="true"></span>Join the waitlist</button><p class="wlmsg" role="status"></p><p class="wlnote">One email when the app is live. No spam. <a href="privacy.html">Privacy</a></p></form>
+    </div>
+    <div class="wldone" aria-live="polite">
+      <div class="wlstamp"><span class="st " style="--r:-8deg"><svg width="84" height="84" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 1.80A3.2 3.2 0 0 1 17.10 3.17A3.2 3.2 0 0 1 20.83 6.90A3.2 3.2 0 0 1 22.20 12.00A3.2 3.2 0 0 1 20.83 17.10A3.2 3.2 0 0 1 17.10 20.83A3.2 3.2 0 0 1 12.00 22.20A3.2 3.2 0 0 1 6.90 20.83A3.2 3.2 0 0 1 3.17 17.10A3.2 3.2 0 0 1 1.80 12.00A3.2 3.2 0 0 1 3.17 6.90A3.2 3.2 0 0 1 6.90 3.17A3.2 3.2 0 0 1 12.00 1.80Z" fill="#F6B93B"/><circle cx="12" cy="12" r="8.3" fill="#FFD45E"/><circle cx="12" cy="12" r="8.3" fill="none" stroke="#F2A22E" stroke-width="0.7"/><path d="M7.6 12.4l3 3 5.8-6.2" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <h2>You're on the list</h2>
+      <p class="wlsub">We'll email you once, the day Pocket Talkie is in the App Store.</p>
+      <button class="btn ghost" data-close>Done</button>
+    </div>
+  </div>
+</div>
+
 <script>
 // Launch settings: fill these in when the app is live.
 const SHOW_PLACEHOLDERS = true;   // set false to hide every section that still has placeholders
@@ -471,21 +540,60 @@ if (!SHOW_PLACEHOLDERS) {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Get panel
-const store = $("#store"), msg = $("#smsmsg");
-if (APP_STORE_URL) { store.href = APP_STORE_URL; store.textContent = "Download on the App Store"; store.removeAttribute("aria-disabled"); }
-$("#sms").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const digits = $("#phone").value.replace(/\D/g, "").replace(/^1/, "");
-  if (digits.length !== 10) { msg.style.color = "#FF9DAB"; msg.textContent = "Enter a 10-digit US mobile number."; return; }
-  msg.style.color = "#B9C0D6"; msg.textContent = "Sending…";
-  try {
-    const r = await fetch(TEXT_API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ phone: "+1" + digits }) });
-    if (r.ok) { msg.style.color = "#fff"; msg.textContent = "Sent. Check your texts."; e.target.reset(); }
-    else if (r.status === 429) { msg.style.color = "#FF9DAB"; msg.textContent = "That number was already texted today."; }
-    else throw 0;
-  } catch (_) { msg.style.color = "#FF9DAB"; msg.textContent = "Texting isn't available yet. Search \"Pocket Talkie\" in the App Store."; }
-});
+// Waitlist. Every "Get" button opens the sheet; the bottom panel holds the same form.
+// WAITLIST_URL: where emails go (POST, form-encoded field "email"). Until it's set, signups are kept in this browser only.
+const WAITLIST_URL = "https://script.google.com/macros/s/AKfycbxwzfigM-g1PfOFkZUmBIOPQTugROS6ahVu_YQUj-etS2PEwQublbo4eCGwOSqgjOd6bA/exec";
+(() => {
+  const wl = $("#wl"), sheet = $(".wlsheet", wl); let lastFocus = null, closing = 0;
+  const okEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  function open(e) {
+    if (e) e.preventDefault();
+    clearTimeout(closing); lastFocus = document.activeElement;
+    wl.hidden = false; wl.classList.remove("done"); document.documentElement.classList.add("wlock");
+    requestAnimationFrame(() => requestAnimationFrame(() => wl.classList.add("open")));
+    setTimeout(() => { const i = $("input", wl); if (i && matchMedia("(hover:hover)").matches) i.focus(); else sheet.focus(); }, 380);
+  }
+  function close() {
+    wl.classList.remove("open"); document.documentElement.classList.remove("wlock");
+    closing = setTimeout(() => { wl.hidden = true; }, calm ? 200 : 500);
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  $$('a[href="#get"]').forEach((a) => a.addEventListener("click", open));
+  $$("[data-close]", wl).forEach((b) => b.addEventListener("click", close));
+  addEventListener("keydown", (e) => {
+    if (wl.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "Tab") { const f = $$("button,input,a[href]", sheet).filter((x) => x.offsetParent); if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
+      else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); } }
+  });
+  // swipe the sheet down to dismiss (phones)
+  let y0 = null, dy = 0;
+  sheet.addEventListener("touchstart", (e) => { if (sheet.scrollTop <= 0) { y0 = e.touches[0].clientY; dy = 0; sheet.style.transition = "none"; } }, { passive: true });
+  sheet.addEventListener("touchmove", (e) => { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); sheet.style.transform = dy ? `translateY(${dy}px)` : ""; }, { passive: true });
+  sheet.addEventListener("touchend", () => { if (y0 === null) return; sheet.style.transition = ""; sheet.style.transform = ""; if (dy > 90) close(); y0 = null; });
+
+  $$(".wlf").forEach((f) => f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const input = $("input", f), msg = $(".wlmsg", f), email = input.value.trim();
+    f.classList.remove("bad"); msg.textContent = "";
+    if (!okEmail(email)) { void f.offsetWidth; f.classList.add("bad"); msg.textContent = "Enter an email address like name@example.com."; input.focus(); return; }
+    f.classList.add("busy");
+    try {
+      if (WAITLIST_URL) {
+        const body = new URLSearchParams({ email, source: location.hostname || "preview", hp: ($('input[name="hp"]', f) || {}).value || "" });
+        if (WAITLIST_URL.includes("script.google.com")) await fetch(WAITLIST_URL, { method: "POST", mode: "no-cors", body });
+        else { const r = await fetch(WAITLIST_URL, { method: "POST", headers: { accept: "application/json" }, body }); if (!r.ok && r.status !== 409) throw 0; }
+      } else {
+        try { const k = "ptalk-waitlist", l = JSON.parse(localStorage.getItem(k) || "[]"); l.push({ email, t: Date.now() }); localStorage.setItem(k, JSON.stringify(l)); } catch (_) {}
+        await new Promise((r) => setTimeout(r, 650));
+      }
+      f.reset();
+      if (f.closest("#wl")) wl.classList.add("done"); else f.classList.add("ok");
+    } catch (_) { msg.textContent = "That didn't go through. Check your connection and try again."; }
+    f.classList.remove("busy");
+  }));
+})();
 
 // Top bar tucks away going down and comes back going up. Floating button shows once the hero button is gone.
 // The section chips follow your position by reading where each section sits, once per frame. Nothing here moves the page.
