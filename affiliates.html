@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Talkie Affiliates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1B2238;--muted:#5B6275;--paper:#F4F6FB;--line:#E6EAF3;--blue:#2563EB;--bluet:#1D4FD8;--butter:#FFF6DA;--buttert:#865B00;
+--display:"Zen Maru Gothic",-apple-system,"Hiragino Maru Gothic ProN",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--display);-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+a{color:var(--bluet)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.top{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--ink);text-decoration:none}
+.back{font-size:15px;font-weight:700;text-decoration:none;background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 26px}.tabs a{font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;background:var(--paper);padding:8px 14px;border-radius:999px}
+.tabs a[aria-current]{background:var(--ink);color:#fff}
+.draft{background:var(--butter);color:var(--buttert);border-radius:18px;padding:14px 18px;font-size:15px;font-weight:700;line-height:1.45;margin-bottom:30px}
+h1{font-size:clamp(34px,7vw,52px);font-weight:900;line-height:1.06;letter-spacing:-.025em;margin:0 0 8px;text-wrap:balance}
+.date{color:var(--muted);font-size:15px;margin:0 0 26px}
+h2{font-size:23px;font-weight:900;line-height:1.2;letter-spacing:-.015em;margin:40px 0 10px;text-wrap:balance}
+h3{font-size:17px;font-weight:900;margin:22px 0 4px}
+p{margin:0 0 14px}ul{margin:0 0 14px;padding-left:22px}li{margin:6px 0}
+.plain{background:var(--paper);border-radius:28px;padding:24px 24px 12px;margin-bottom:8px}.plain h2{margin-top:0}
+.fill{background:var(--butter);color:var(--buttert);border-radius:6px;padding:0 5px;font-weight:700}
+details{border-bottom:1.5px solid var(--line);padding:16px 0}summary{font-weight:900;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--blue);font-size:24px;line-height:1}details[open] summary::after{content:"\2212"}
+details p{margin:10px 0 0;color:var(--muted)}
+.mail{display:inline-block;background:var(--blue);color:#fff;font-weight:700;font-size:18px;text-decoration:none;padding:15px 24px;border-radius:18px;box-shadow:0 5px 0 #1846B8;margin:6px 0 10px}
+.lede{font-size:20px;color:var(--muted);margin:0 0 26px;max-width:30em}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:8px 0 14px}@media (max-width:640px){.lanes{grid-template-columns:1fr}}
+.lane{border-radius:30px;padding:26px 24px;display:flex;flex-direction:column;gap:6px}.lane h2{margin:6px 0 4px;font-size:25px}.lane ul{padding-left:20px;margin:6px 0 16px}.lane p{margin:0}
+.lane .aud{align-self:flex-start;background:#fff;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px}
+.lane.a{color:#fff;background-color:var(--blue);background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:18px 18px}.lane.a .aud{color:var(--bluet)}
+.lane.b{background:var(--butter)}.lane .mail{margin-top:auto;align-self:flex-start}.lane.a .mail{background:#fff;color:var(--bluet);box-shadow:0 5px 0 #BFD0FF}
+.big{font-size:44px;font-weight:900;line-height:1;letter-spacing:-.02em}.big small{display:block;font-size:15px;font-weight:700;letter-spacing:0;margin-top:6px}
+.line{background:var(--paper);border-radius:22px;padding:18px 20px;font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0}@media (max-width:640px){.facts{grid-template-columns:1fr}}.facts div{background:var(--paper);border-radius:22px;padding:18px}.facts b{display:block;font-size:30px;font-weight:900;color:var(--bluet);line-height:1.1}.facts span{font-size:14px;color:var(--muted)}
+footer{margin:56px 0 44px;padding-top:22px;border-top:1.5px solid var(--line);font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="wrap top"><a class="brand" href="index.html"><svg width="32" height="32" viewBox="0 0 40 40" role="img" aria-label="Mibo the mascot"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -0.9;0 0" dur="4.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
+<rect x="27" y="1" width="3" height="9" rx="1.5" fill="#2B6FE8"/><circle cx="28.5" cy="2.5" r="2.5" fill="#F6C343"><animate attributeName="r" values="2.5;2.5;3.1;2.5;2.5" keyTimes="0;0.6;0.7;0.8;1" dur="7s" repeatCount="indefinite"/></circle>
+<rect x="5" y="8" width="30" height="30" rx="11" fill="#2B6FE8"/><rect x="8" y="11" width="24" height="18" rx="8" fill="#FFFFFF"/>
+<ellipse cx="15" cy="21" rx="2.2" ry="2.2" fill="#1E2433"><animate attributeName="ry" values="2.2;2.2;0.3;2.2;2.2" keyTimes="0;0.47;0.49;0.51;1" dur="5.5s" repeatCount="indefinite"/></ellipse><ellipse cx="25" cy="21" rx="2.2" ry="2.2" fill="#1E2433"><animate attributeName="ry" values="2.2;2.2;0.3;2.2;2.2" keyTimes="0;0.47;0.49;0.51;1" dur="5.5s" repeatCount="indefinite"/></ellipse><circle cx="11.5" cy="25" r="1.6" fill="#F37FA6"/><circle cx="28.5" cy="25" r="1.6" fill="#F37FA6"/>
+<path d="M18 24.5q2 1.8 4 0" fill="none" stroke="#1E2433" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="14" y="32" width="12" height="2.4" rx="1.2" fill="#FFFFFF" opacity="0.7"/></g></svg>Pocket Talkie</a><a class="back" href="index.html">Back to home</a></header>
+<main class="wrap">
+<nav class="tabs" aria-label="Legal and help pages"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Help</a><a href="affiliates.html" aria-current="page">Affiliates</a></nav>
+<p class="draft" role="note">Draft. The program opens at launch. Amounts in [brackets] and the rules on this page are not final until our attorney has reviewed them.</p>
+<h1>Help speech therapy work better.</h1>
+
+<p class="lede">Therapy sets the direction. The practice between sessions is where it sticks. Pocket Talkie gets that practice done in two minutes a day, and we would love your help getting it to the families who need it.</p>
+
+<div class="facts">
+<div><b>1 a week</b><span>is how often most children are seen. The studies behind the treatments ran two to three sessions a week.</span></div>
+<div><b>50+ tries</b><span>per session is what reviews recommend. A Pocket Talkie round is 30, with a 20-try bonus.</span></div>
+<div><b>59%</b><span>of parents in one survey said they struggle to get home practice done.</span></div>
+</div>
+<p style="font-size:13px;color:var(--muted)">Sources are listed on the <a href="index.html#sources">home page</a>. These studies did not test Pocket Talkie.</p>
+
+<h2>Two ways to be part of it</h2>
+<div class="lanes">
+<div class="lane a"><span class="aud">For speech therapists with a caseload</span>
+<h2>Your clinic gets its own code.</h2>
+<p>Families who use it pay less every month. That is the whole benefit, and all of it goes to the family.</p>
+<ul>
+<li>You are never paid for referrals. No cash, no credit, no perks, no rankings.</li>
+<li>Your families show up having practiced the targets you assigned.</li>
+<li>Parents can send you a one-page weekly summary, so you finally know whether home practice happened.</li>
+</ul>
+<a class="mail" href="mailto:hello@ptalk.io?subject=Clinic%20code">Get a clinic code</a></div>
+<div class="lane b"><span class="aud">For creators and educators</span>
+<h2>Share it with your audience.</h2>
+<p class="big"><span class="fill">[$9]</span> a month<small>for up to <span class="fill">[6]</span> months, for each subscriber you send, in every month they pay</small></p>
+<ul>
+<li>For people who talk about speech and language in public: social, newsletters, podcasts, parent groups.</li>
+<li>Your link is credited for <span class="fill">[30]</span> days after the last click.</li>
+<li>Paid about <span class="fill">[45]</span> days after each month ends, once you have earned <span class="fill">[$25]</span>. Refunded months are not paid.</li>
+</ul>
+<a class="mail" href="mailto:hello@ptalk.io?subject=Creator%20program">Apply as a creator</a></div>
+</div>
+<p class="line">One rule keeps the two apart. If you treat the child, use the clinic code. The creator program is for audiences, never for your own clients.</p>
+
+<h2>The Human Ear Promise</h2>
+<p><a class="hep" href="index.html#promise" style="display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:6px 16px 6px 6px;box-shadow:inset 0 0 0 2px #D6E2FF;text-decoration:none;color:#1B2238;font-size:13px;line-height:1.25;text-align:left"><svg width="36" height="36" viewBox="0 0 24 24" role="img" aria-label="Human Ear Promise seal" style="flex:none;display:block"><path d="M12.00 1.80A3.2 3.2 0 0 1 17.10 3.17A3.2 3.2 0 0 1 20.83 6.90A3.2 3.2 0 0 1 22.20 12.00A3.2 3.2 0 0 1 20.83 17.10A3.2 3.2 0 0 1 17.10 20.83A3.2 3.2 0 0 1 12.00 22.20A3.2 3.2 0 0 1 6.90 20.83A3.2 3.2 0 0 1 3.17 17.10A3.2 3.2 0 0 1 1.80 12.00A3.2 3.2 0 0 1 3.17 6.90A3.2 3.2 0 0 1 6.90 3.17A3.2 3.2 0 0 1 12.00 1.80Z" fill="#2563EB"/><circle cx="12" cy="12" r="8.7" fill="#fff"/><g fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.3 10.4a3.2 3.2 0 1 1 6.4 0c0 2.6-2.6 3-2.6 5.2a1.75 1.75 0 0 1-3.4.5"/><path d="M13.6 10.5a1.15 1.15 0 0 0-2.3 0c0 .7.9.8.9 1.7"/></g><path d="M6.9 9.2c-.5.8-.5 1.8 0 2.6" fill="none" stroke="#F6B93B" stroke-width="1.3" stroke-linecap="round"/></svg><span><b style="display:block;font-size:14px">Human Ear Promise</b>No AI judges your child's speech</span></a></p>
+<p>Your ear is the clinical tool. We built Pocket Talkie to protect that, not replace it. No AI scoring, no second opinion from a machine. Just more practice reps between your sessions, with a weekly summary from the parent.</p>
+
+<h2>Why we don't pay therapists for referrals</h2>
+<p>A therapist's recommendation should be theirs alone, and families should never have to wonder about it. In some states, including California, the law also bars licensed clinicians from being paid for referring clients. So the clinic code does one thing: it lowers the price for the family.</p>
+
+<h2>What we ask of every partner</h2>
+<ul>
+<li><b>Say what it is.</b> Pocket Talkie adds practice to speech therapy. It never replaces a speech therapist.</li>
+<li><b>No promises about results.</b> Share what the research says about practice, and what the app does.</li>
+<li><b>Tell people when a link pays you.</b> Put the disclosure where they will see it, every time.</li>
+<li><b>Speak from real use.</b> No invented reviews or made-up stories.</li>
+</ul>
+
+<h2>Questions</h2>
+<details><summary>When does the program open?</summary><p>At launch. Write to us now and we will set you up before then.</p></details><details><summary>Do I have to be a speech therapist to be a creator partner?</summary><p>No. Parents, teachers and educators with an audience are welcome too.</p></details><details><summary>I am a speech therapist with a following. Which one am I?</summary><p>Possibly both. Use the clinic code with the families you treat, and the creator link only with your public audience.</p></details><details><summary>How do families use a clinic code?</summary><p>They enter it when they subscribe in the app, and the lower price applies automatically.</p></details><details><summary>How do payouts work for creators?</summary><p>We pay monthly, about <span class="fill">[45]</span> days after the month ends, once you have earned at least <span class="fill">[$25]</span>. US partners fill in a W-9 first.</p></details><details><summary>Is the code used to rank or reward clinics?</summary><p>No. We count code use only to understand what is working. It is never used to reward a clinic.</p></details>
+</main>
+<footer class="wrap">
+<p><a class="hep" href="index.html#promise" style="display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:6px 16px 6px 6px;box-shadow:inset 0 0 0 2px #D6E2FF;text-decoration:none;color:#1B2238;font-size:13px;line-height:1.25;text-align:left"><svg width="36" height="36" viewBox="0 0 24 24" role="img" aria-label="Human Ear Promise seal" style="flex:none;display:block"><path d="M12.00 1.80A3.2 3.2 0 0 1 17.10 3.17A3.2 3.2 0 0 1 20.83 6.90A3.2 3.2 0 0 1 22.20 12.00A3.2 3.2 0 0 1 20.83 17.10A3.2 3.2 0 0 1 17.10 20.83A3.2 3.2 0 0 1 12.00 22.20A3.2 3.2 0 0 1 6.90 20.83A3.2 3.2 0 0 1 3.17 17.10A3.2 3.2 0 0 1 1.80 12.00A3.2 3.2 0 0 1 3.17 6.90A3.2 3.2 0 0 1 6.90 3.17A3.2 3.2 0 0 1 12.00 1.80Z" fill="#2563EB"/><circle cx="12" cy="12" r="8.7" fill="#fff"/><g fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.3 10.4a3.2 3.2 0 1 1 6.4 0c0 2.6-2.6 3-2.6 5.2a1.75 1.75 0 0 1-3.4.5"/><path d="M13.6 10.5a1.15 1.15 0 0 0-2.3 0c0 .7.9.8.9 1.7"/></g><path d="M6.9 9.2c-.5.8-.5 1.8 0 2.6" fill="none" stroke="#F6B93B" stroke-width="1.3" stroke-linecap="round"/></svg><span><b style="display:block;font-size:14px">Human Ear Promise</b>No AI judges your child's speech</span></a></p>
+<p>Pocket Talkie is a practice companion. It is not a medical device and is not a substitute for a licensed speech-language pathologist.</p>
+<p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="support.html">Help</a> · <a href="affiliates.html">Affiliates</a> · <a href="mailto:hello@ptalk.io">hello@ptalk.io</a></p>
+</footer>
+</body>
+</html>
